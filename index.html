@@ -104,7 +104,8 @@ h1{font-size:21px;color:var(--deep);margin:0 0 7px;font-weight:800}
 <section id="listPreview" aria-live="polite"></section>
 <main class="grid" id="grid"></main>
 <section class="reorderPad" id="reorderPad" aria-label="カード移動コントローラー"><div class="reorderPadLabel" id="reorderPadLabel">カードをタップして選択</div><div class="directionPad"><button type="button" data-direction="up" aria-label="上へ">↑</button><button type="button" data-direction="left" aria-label="左へ">←</button><button type="button" data-direction="down" aria-label="下へ">↓</button><button type="button" data-direction="right" aria-label="右へ">→</button></div></section>
-<button class="backToTop" id="backToTop" type="button" aria-label="ページの先頭に戻る" title="ページの先頭に戻る">↑</button>\n<div class="foot">画像一覧専用ページ</div>
+<button class="backToTop" id="backToTop" type="button" aria-label="ページの先頭に戻る" title="ページの先頭に戻る">↑</button>
+<div class="foot">画像一覧専用ページ</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -117,7 +118,10 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
 let current='すべて',imageUrls={},imageEntries={},loadingImages={},orders={},priority=[],selected=new Set(),currentUser=null,isAdmin=false,reorderMode=false,dirty=false,reorderTarget=null;
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),count=document.getElementById('count');
-const reorderPad=document.getElementById('reorderPad'),reorderPadLabel=document.getElementById('reorderPadLabel');\nconst backToTop=document.getElementById('backToTop');\nwindow.addEventListener('scroll',()=>backToTop.classList.toggle('visible',window.scrollY>300),{passive:true});\nbackToTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const reorderPad=document.getElementById('reorderPad'),reorderPadLabel=document.getElementById('reorderPadLabel');
+const backToTop=document.getElementById('backToTop');
+window.addEventListener('scroll',()=>backToTop.classList.toggle('visible',window.scrollY>300),{passive:true});
+backToTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const authStatus=document.getElementById('authStatus'),refreshButton=document.getElementById('refreshButton'),settingsButton=document.getElementById('settingsButton'),settingsPanel=document.getElementById('settingsPanel'),reorderButton=document.getElementById('reorderButton'),selectedCount=document.getElementById('selectedCount'),makeListButton=document.getElementById('makeListButton'),listPreview=document.getElementById('listPreview'),loginButton=document.getElementById('loginButton'),logoutButton=document.getElementById('logoutButton'),saveButton=document.getElementById('saveButton'),autoSortButton=document.getElementById('autoSortButton');
 const stateRef=db.collection('tradeGallery').doc('main');
 function seriesFiles(s){return Object.keys(imageEntries).filter(p=>s==='すべて'?p.startsWith('images/'):p.startsWith('images/'+s+'/'))}
