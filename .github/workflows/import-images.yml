@@ -1,0 +1,32 @@
+name: Import trade checker images
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - aikatsu-images-ready.zip
+
+permissions:
+  contents: write
+
+jobs:
+  import-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Replace image folders
+        run: |
+          rm -rf images
+          unzip -q aikatsu-images-ready.zip -d .
+          test -d images
+          echo "Imported image files: $(find images -type f | wc -l)"
+      - name: Commit imported images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A images
+          git rm -f --ignore-unmatch aikatsu-images-ready.zip
+          git commit -m "Update trade checker images"
+          git push
